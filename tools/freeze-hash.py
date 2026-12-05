@@ -50,7 +50,9 @@ def load_entries():
     entries = []
     for no, raw in enumerate(MANIFEST.read_text(encoding='utf-8').splitlines(), 1):
         line = raw.strip()
-        if not line or line.startswith('#'):
+        # '#' header/comments; '>' trailing lines are tolerated verbatim
+        # (e.g. platform AIGC watermark appended after commit).
+        if not line or line.startswith('#') or line.startswith('>'):
             continue
         parts = line.split(None, 1)
         if len(parts) != 2:
