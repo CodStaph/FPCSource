@@ -118,7 +118,11 @@ def run_compiler(ppc, rtl, e):
     if e['opt']:
         cmd += e['opt'].split()
     cmd.append(str(e['path']))
-    proc = subprocess.run(cmd, capture_output=True, timeout=180)
+    # hang-safe: a defect may make the program loop forever (#42162)
+    try:
+        proc = subprocess.run(cmd, capture_output=True, timeout=180)
+    except subprocess.TimeoutExpired:
+        return None, exe, outdir
     return proc, exe, outdir
 
 
@@ -126,6 +130,8 @@ def check_entry(ppc, rtl, e):
     """Return (ok, detail_ascii)."""
     if e['expect'] == 'fail':
         proc, _, _ = run_compiler(ppc, rtl, e)
+        if proc is None:
+            return False, 'compile timeout after 180s'
         if proc.returncode == 0:
             return False, 'compile succeeded but failure expected'
         out = (proc.stderr + proc.stdout).decode('utf-8', errors='replace')
@@ -134,12 +140,19 @@ def check_entry(ppc, rtl, e):
             return False, 'expected diag %s not found in compiler output' % e['diag']
         return True, 'rejected as expected (diag %s)' % e['diag']
     proc, exe, outdir = run_compiler(ppc, rtl, e)
+    if proc is None:
+        return False, 'compile timeout after 180s'
     if proc.returncode != 0:
         err = (proc.stderr + proc.stdout).decode('utf-8', errors='replace').strip()[:300]
         return False, 'compile failed rc=%d: %s' % (proc.returncode, err)
     if not exe.exists():
         return False, 'exe not produced'
-    run = subprocess.run([str(exe)], cwd=str(outdir), capture_output=True, timeout=60)
+    # hang-safe: a defect may make the program loop forever (#42162)
+    try:
+        run = subprocess.run([str(exe)], cwd=str(outdir),
+                             capture_output=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        return False, 'run timeout after 60s (program does not terminate)'
     oracle = e['path'].with_suffix('.out')
     if not oracle.exists():
         return False, 'oracle missing: %s' % oracle.name
