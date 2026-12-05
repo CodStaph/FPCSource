@@ -47,12 +47,31 @@ def sample_files(directory, n):
     return sorted(random.Random(SEED).sample(files, n))
 
 
+def official_opt(src):
+    """Read the official per-test {%opt=...} annotation (first lines),
+    e.g. tb0412 carries '{ %opt=-Oonoconstprop }' -- its runtime semantics
+    require constprop to stay OFF, so the harness must honor it (M7)."""
+    try:
+        with open(src, encoding='utf-8', errors='replace') as f:
+            head = [f.readline() for _ in range(5)]
+    except OSError:
+        return []
+    flags = []
+    for line in head:
+        m = re.match(r'\s*\{\s*%opt=([^}]+)\}', line)
+        if m:
+            flags += [x for x in m.group(1).strip().split(',') if x]
+            break
+    return flags
+
+
 def compile_one(ppc, rtl, opt, src, tag):
     outdir = TMP_ROOT / tag
     outdir.mkdir(parents=True, exist_ok=True)
     cmd = [str(ppc), '-n', '-B', '-Fu' + str(rtl), '-FE' + str(outdir)]
     if opt:
         cmd += opt.split()
+    cmd += official_opt(src)
     cmd.append(str(src))
     try:
         proc = subprocess.run(cmd, capture_output=True, timeout=90)
@@ -76,8 +95,12 @@ def verdict_for(kind, rc):
 def find_latest_baseline(target):
     if not RESULTS.exists():
         return None
-    cands = sorted(RESULTS.glob('baseline-tbs-tbf-%s-*.md' % target))
-    return cands[-1] if cands else None
+    cands = list(RESULTS.glob('baseline-tbs-tbf-%s-*.md' % target))
+    if not cands:
+        return None
+    # mtime, not name sort: sequenced names ('-2.md') would lose against
+    # the unsequenced same-day name in plain string order
+    return max(cands, key=lambda p: p.stat().st_mtime)
 
 
 def parse_stored(path):
@@ -131,6 +154,10 @@ def main():
         print('CHECK against %s (%d files)' % (prev.name, len(files)))
     else:
         out_name = 'baseline-tbs-tbf-%s-%s.md' % (args.target, today)
+        seq = 1
+        while (RESULTS / out_name).exists():
+            seq += 1
+            out_name = 'baseline-tbs-tbf-%s-%s-%d.md' % (args.target, today, seq)
         files = sample_files(TBS, args.n) + sample_files(TBF, args.n)
         stored = {}
     out_path = RESULTS / out_name

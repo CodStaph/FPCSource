@@ -115,6 +115,10 @@ def main():
 
     today = date.today().isoformat()
     out_name = 'metrics-%s.md' % today
+    seq = 1
+    while (RESULTS / out_name).exists():
+        seq += 1
+        out_name = 'metrics-%s-%d.md' % (today, seq)
     out_path = RESULTS / out_name
 
     entries, diff, corpus_rc = run_corpus_check()
