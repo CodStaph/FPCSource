@@ -12,10 +12,10 @@
 | REQ-0003 | 计划 §5.2 E0-3 | 设施 | tools/corpus-run.py --check-only 退出码 0 且差集=0 | — | — | M0 | 已完成 |
 | REQ-0004 | 计划 §5.2 E0-4 | 设施 | 违规提交被 commit-msg 钩子拦截；证据 results/m0-hook-proof.md | — | — | M0 | 已完成 |
 | REQ-0005 | 计划 §5.2 E0-5 | 设施 | 分支 sdd/engagement 存在且 git rev-list origin/main..main 计数=0 | — | — | M0 | 已完成 |
-| REQ-0101 | 计划 §5.2 E1-1 | 基线 | build.cmd 全程退出码 0（三代编译＋cycle 收口） | — | — | M1 | 进行中 |
-| REQ-0102 | 计划 §5.2 E1-2 | 基线 | ppc3.exe 与 ppcx64.exe cmp -i218 无差异；尾部(偏移218起) SHA-256 相等 | — | — | M1 | 进行中 |
-| REQ-0103 | 计划 §5.2 E1-3 | 基线 | results/fixedpoint-2026-12-05.md 含命令/输出/指纹 | — | — | M1 | 进行中 |
-| REQ-0104 | 计划 §5.2 E1-4 | 基线 | 冒烟语料编译运行输出与 oracle 逐字节一致 | — | — | M1 | 进行中 |
+| REQ-0101 | 计划 §5.2 E1-1 | 基线 | build.cmd 全程退出码 0（三代编译＋cycle 收口） | — | — | M1 | 已完成 |
+| REQ-0102 | 计划 §5.2 E1-2 | 基线 | ppc3.exe 与 ppcx64.exe cmp -i218 无差异；尾部(偏移218起) SHA-256 相等 | — | — | M1 | 已完成 |
+| REQ-0103 | 计划 §5.2 E1-3 | 基线 | results/fixedpoint-2026-12-05.md 含命令/输出/指纹 | — | — | M1 | 已完成 |
+| REQ-0104 | 计划 §5.2 E1-4 | 基线 | 冒烟语料编译运行输出与 oracle 逐字节一致 | tests/conformance/accept/floatstr.pas, tests/conformance/accept/hello.pas | — | M1 | 已完成 |
 | REQ-0601 | 计划 §1.4 | 排除 | LLVM 后端/asan 本地实测排除，仅跟踪 | — | — | — | 排除 |
 | REQ-0602 | 计划 §1.4 | 排除 | WebAssembly 目标排除 | — | — | — | 排除 |
 | REQ-0603 | 计划 §1.4 | 排除 | Z80/PS1 嵌入式目标排除 | — | — | — | 排除 |
