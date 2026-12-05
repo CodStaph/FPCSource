@@ -16,6 +16,11 @@
 | REQ-0102 | 计划 §5.2 E1-2 | 基线 | ppc3.exe 与 ppcx64.exe cmp -i218 无差异；尾部(偏移218起) SHA-256 相等 | — | — | M1 | 已完成 |
 | REQ-0103 | 计划 §5.2 E1-3 | 基线 | results/fixedpoint-2026-12-05.md 含命令/输出/指纹 | — | — | M1 | 已完成 |
 | REQ-0104 | 计划 §5.2 E1-4 | 基线 | 冒烟语料编译运行输出与 oracle 逐字节一致 | tests/conformance/accept/floatstr.pas, tests/conformance/accept/hello.pas | — | M1 | 已完成 |
+| REQ-0201 | GitLab #42171（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42171.md（内联窄化转换比较） | tests/conformance/accept/tb42171.pas | — | M3 | 进行中 |
+| REQ-0202 | GitLab #42162（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42162.md（-O2 尾递归×匿名捕获死循环） | tests/conformance/accept/tb42162.pas | — | M3 | 进行中 |
+| REQ-0203 | GitLab #42173（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42173.md（-O3 Str 折叠不一致） | tests/conformance/accept/tb42173.pas | — | M3 | 进行中 |
+| REQ-0204 | GitLab #42172（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42172.md（负起点 case IE-200706091） | tests/conformance/accept/tb42172.pas | — | M3 | 进行中 |
+| REQ-0205 | GitLab #42170（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42170.md（小集合 [x]+[x..y] 误拒） | tests/conformance/accept/tb42170.pas | — | M3 | 进行中 |
 | REQ-0501 | 计划 §5.2 E2-1 | 同步 | 连续 2 个同步窗口完整执行；周报 results/sync-window-*.md | — | — | M2 | 已完成 |
 | REQ-0502 | 计划 §5.2 E2-2 | 回归 | 基线快照归档（自建语料 100% 执行＋官方 tbs/tbf 抽样 30+30 × x86_64/i386）；证据 results/baseline-tbs-tbf-*.md | — | — | M2 | 已完成 |
 | REQ-0503 | 计划 §5.2 E2-3 | 度量 | tools/metrics.py 首份快照含五指标字段；证据 results/metrics-2026-12-06.md | — | — | M2 | 已完成 |
