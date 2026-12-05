@@ -149,7 +149,7 @@ def main():
     out.append('')
     out.append('> 产出者：tools/baseline-run.py（计划 M2/E2-2）。抽样确定性：'
                '排序后文件表＋种子 %d；tbs 须编译成功、tbf 须编译失败'
-               '（官方 {%FAIL} 语义，仅编译不运行）。' % SEED)
+               '（官方 {%%FAIL} 语义，仅编译不运行）。' % SEED)
     out.append('')
     out.append('| 项 | 值 |')
     out.append('|---|---|')
