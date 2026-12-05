@@ -236,6 +236,15 @@ unit opttail;
         i : longint;
         labelsym : tlabelsym;
       begin
+        { A routine whose parameters are captured by an anonymous function
+          copies them into the capturer object once at entry, before the
+          loop label; the replaced tail call writes the new values to the
+          raw parameter slots only, so the loop body reading the captured
+          copies would never see them and the routine would not terminate.
+          Skip the transformation for such routines (#42162). }
+        if p.has_capturer then
+          exit;
+
         { check if the parameters actually would support tail recursion elimination }
         for i:=0 to p.paras.count-1 do
           with tparavarsym(p.paras[i]) do
