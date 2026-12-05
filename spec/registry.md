@@ -29,6 +29,11 @@
 | REQ-0211 | GitLab #40357（M4 选样） | 问题 | AC 见 spec/issues/40357.md（Self×开数组，双目标未复现） | tests/conformance/accept/tb40357.pas | — | M4 | 观察池 |
 | REQ-0212 | GitLab #41598（M4 选样） | 问题 | AC 见 spec/issues/41598.md（泛型×托管编译器崩溃，未复现） | tests/conformance/accept/tb41598.pas | — | M4 | 观察池 |
 | REQ-0213 | GitLab #41219（M4 选样） | 问题 | AC 见 spec/issues/41219.md（泛型前向声明误报未特化） | tests/conformance/accept/tb41219.pas | — | M4 | 进行中 |
+| REQ-0301 | 计划 §二.1 S1 | 特性 | 表达式三件套（if/case/try 表达式，modeswitch statementexpressions）；AC 见 spec/features/S1.md | tests/conformance/accept/tf0101.pas, tests/conformance/accept/tf0102.pas, tests/conformance/accept/tf0103.pas | tests/conformance/reject/tf0104.pas, tests/conformance/reject/tf0105.pas | M5 | 已完成 |
+| REQ-0302 | 计划 §二.1 S2 | 特性 | 字面量与运算符（二元字面量/分隔符/is not/not in/NameOf）；AC 见 spec/features/S2.md | tests/conformance/accept/tf0201.pas, tests/conformance/accept/tf0202.pas, tests/conformance/accept/tf0203.pas | tests/conformance/reject/tf0204.pas, tests/conformance/reject/tf0205.pas | M5 | 已完成 |
+| REQ-0303 | 计划 §二.1 S3 | 特性 | 泛型常量参数＋前向声明（带 M4 勘察阻断项）；AC 见 spec/features/S3.md | tests/conformance/accept/tf0301.pas, tests/conformance/accept/tf0302.pas, tests/conformance/accept/tf0303.pas | tests/conformance/reject/tf0304.pas, tests/conformance/reject/tf0305.pas | M5 | 已完成 |
+| REQ-0304 | 计划 §二.1 S4 | 特性 | 静态数组构造器/Align/IsConstValue/type of/Copy 开数组；AC 见 spec/features/S4.md | tests/conformance/accept/tf0401.pas, tests/conformance/accept/tf0402.pas, tests/conformance/accept/tf0403.pas | tests/conformance/reject/tf0404.pas, tests/conformance/reject/tf0405.pas | M5 | 已完成 |
+| REQ-0305 | 计划 §二.1 S5 | 特性 | 多 Helper/自定义 Attribute/扩展 RTTI/RTL 抽样；AC 见 spec/features/S5.md | tests/conformance/accept/tf0501.pas, tests/conformance/accept/tf0502.pas, tests/conformance/accept/tf0503.pas | tests/conformance/reject/tf0504.pas, tests/conformance/reject/tf0505.pas | M5 | 已完成 |
 | REQ-0501 | 计划 §5.2 E2-1 | 同步 | 连续 2 个同步窗口完整执行；周报 results/sync-window-*.md | — | — | M2 | 已完成 |
 | REQ-0502 | 计划 §5.2 E2-2 | 回归 | 基线快照归档（自建语料 100% 执行＋官方 tbs/tbf 抽样 30+30 × x86_64/i386）；证据 results/baseline-tbs-tbf-*.md | — | — | M2 | 已完成 |
 | REQ-0503 | 计划 §5.2 E2-3 | 度量 | tools/metrics.py 首份快照含五指标字段；证据 results/metrics-2026-12-06.md | — | — | M2 | 已完成 |

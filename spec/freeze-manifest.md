@@ -1,7 +1,7 @@
 # freeze manifest -- managed by tools/freeze-hash.py, do not edit by hand
 
 63d919bbb61cf941c925e42b5aa0f6ea91fb0ac6ed51a1c8199280388c7e9089  spec/plan-frozen.md
-a524bf13edcf63c88b0405703a40e7cc3b7773ba294b1275b8f1ece3f2f9bd27  spec/annotation.md
+037d382ed88aaf51ad50d09c330e680877d10be88c779254e011403b459d6440  spec/annotation.md
 27b74b7d7b2ca1c436421899ecf5c915edd1558353409e31b2ebccafa1ab5865  spec/issues/42171.md
 a4ce3a7dc8f5a7518bbaad33c5990a33366acbe4178ed73b0591c1055acb15aa  spec/issues/42162.md
 a8d7942a80b7f174743d633fafc2cb980158e71ee448ec7bf716a1b56cafc8ee  spec/issues/42173.md
@@ -15,3 +15,8 @@ f3b06564c4ea50974db98a7ea3ee662acae1dea81dea13fffaa9dcab37c4f147  spec/issues/40
 32718f58215e150b6295f22efef80624099b6341bcd7ece14303e22134edb2d9  spec/issues/40357.md
 b44d4d4841bdfe4385a4ca71b179cd98a4ad1f6786d2cc983f0bf1386e3dd1a0  spec/issues/41598.md
 a68c7082be4864ef3633b83e54006e67f82c3ed1560aeb0d32cf226ede4ab3b1  spec/issues/41219.md
+4b277bdf6c4b8852263980daf647e3f03156cb20e52567f9f153a0f954bffbf8  spec/features/S1.md
+4a46f3166b36fa772ca78bc826add0c7ca510f8e4d741a204cdbd09697d7079e  spec/features/S2.md
+06eb2596a8c0517fa8f664c5fc33ffe5017841a63d4c8be702a45d9ef72d7d0d  spec/features/S3.md
+8f3761be4fcf19190641b878d510c333db7c0555fea78799fa19868b61bcd4e3  spec/features/S4.md
+199346beb4e38e82f2a84d0f69ee1b8509e5c41f7de3db34c13cc55900c477cc  spec/features/S5.md
