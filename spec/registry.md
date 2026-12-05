@@ -7,11 +7,11 @@
 
 | REQ | 来源 | 类型 | AC | 正例 | 负例 | 承接任务 | 状态 |
 |---|---|---|---|---|---|---|---|
-| REQ-0001 | 计划 §5.2 E0-1 | 设施 | AGENTS.md 五章名 Select-String 全命中 | — | — | M0 | 进行中 |
-| REQ-0002 | 计划 §5.2 E0-2 | 设施 | tools/freeze-hash.py --check 退出码 0 | — | — | M0 | 进行中 |
-| REQ-0003 | 计划 §5.2 E0-3 | 设施 | tools/corpus-run.py --check-only 退出码 0 且差集=0 | — | — | M0 | 进行中 |
-| REQ-0004 | 计划 §5.2 E0-4 | 设施 | 违规提交被 commit-msg 钩子拦截；证据 results/m0-hook-proof.md | — | — | M0 | 进行中 |
-| REQ-0005 | 计划 §5.2 E0-5 | 设施 | 分支 sdd/engagement 存在且 git rev-list origin/main..main 计数=0 | — | — | M0 | 进行中 |
+| REQ-0001 | 计划 §5.2 E0-1 | 设施 | AGENTS.md 五章名 Select-String 全命中 | — | — | M0 | 已完成 |
+| REQ-0002 | 计划 §5.2 E0-2 | 设施 | tools/freeze-hash.py --check 退出码 0 | — | — | M0 | 已完成 |
+| REQ-0003 | 计划 §5.2 E0-3 | 设施 | tools/corpus-run.py --check-only 退出码 0 且差集=0 | — | — | M0 | 已完成 |
+| REQ-0004 | 计划 §5.2 E0-4 | 设施 | 违规提交被 commit-msg 钩子拦截；证据 results/m0-hook-proof.md | — | — | M0 | 已完成 |
+| REQ-0005 | 计划 §5.2 E0-5 | 设施 | 分支 sdd/engagement 存在且 git rev-list origin/main..main 计数=0 | — | — | M0 | 已完成 |
 | REQ-0101 | 计划 §5.2 E1-1 | 基线 | build.cmd 全程退出码 0（三代编译＋cycle 收口） | — | — | M1 | 进行中 |
 | REQ-0102 | 计划 §5.2 E1-2 | 基线 | ppc3.exe 与 ppcx64.exe cmp -i218 无差异；尾部(偏移218起) SHA-256 相等 | — | — | M1 | 进行中 |
 | REQ-0103 | 计划 §5.2 E1-3 | 基线 | results/fixedpoint-2026-12-05.md 含命令/输出/指纹 | — | — | M1 | 进行中 |
