@@ -19,21 +19,17 @@ if not errorlevel 1 (
   exit /b 1
 )
 
-rem 1. record old state, fetch upstream
+rem 1. record old state, fast-forward local main ref via fetch refspec.
+rem    NO branch switching: git switch would remove engagement-only files
+rem    (including this very script) from the working tree. Fetching into
+rem    the non-checked-out main branch keeps it fast-forward-only: a
+rem    non-ff update is refused by git, preserving the protection rule.
 for /f %%i in ('git rev-parse main') do set "OLD_MAIN=%%i"
-git fetch origin main
-if errorlevel 1 ( echo ERROR: git fetch failed & exit /b 1 )
-
-rem 2. fast-forward main (protected: ff only, never diverge)
-git switch main
-if errorlevel 1 ( echo ERROR: switch main failed & exit /b 1 )
-git merge --ff-only origin/main
-if errorlevel 1 ( echo ERROR: main ff-merge failed & exit /b 1 )
+git fetch origin main:main
+if errorlevel 1 ( echo ERROR: fetch fast-forward main failed & exit /b 1 )
 for /f %%i in ('git rev-parse main') do set "NEW_MAIN=%%i"
-git switch sdd/engagement
-if errorlevel 1 ( echo ERROR: switch engagement failed & exit /b 1 )
 
-rem 3. merge upstream into engagement, keep task boundary (--no-ff)
+rem 2. merge upstream into engagement, keep task boundary (--no-ff)
 git merge main --no-ff
 if errorlevel 1 ( echo ERROR: engagement merge failed & exit /b 1 )
 
