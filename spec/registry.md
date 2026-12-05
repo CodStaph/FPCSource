@@ -21,6 +21,14 @@
 | REQ-0203 | GitLab #42173（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42173.md（-O3 Str 折叠不一致） | tests/conformance/accept/tb42173.pas | — | M3 | 进行中 |
 | REQ-0204 | GitLab #42172（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42172.md（负起点 case IE-200706091） | tests/conformance/accept/tb42172.pas | — | M3 | 进行中 |
 | REQ-0205 | GitLab #42170（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42170.md（小集合 [x]+[x..y] 误拒） | tests/conformance/accept/tb42170.pas | — | M3 | 进行中 |
+| REQ-0206 | GitLab #41805（M4 选样，2026-12-06 榜拉） | 问题 | AC 见 spec/issues/41805.md（隐式特化字面量错值） | tests/conformance/accept/tb41805.pas | — | M4 | 进行中 |
+| REQ-0207 | GitLab #30503（M4 选样） | 问题 | AC 见 spec/issues/30503.md（TArray 嵌套构造解析，未复现） | tests/conformance/accept/tb30503.pas | — | M4 | 观察池 |
+| REQ-0208 | GitLab #40403（M4 选样） | 问题 | AC 见 spec/issues/40403.md（匿名函数 inherited 上下文错值） | tests/conformance/accept/tb40403.pas | — | M4 | 进行中 |
+| REQ-0209 | GitLab #40806（M4 选样） | 问题 | AC 见 spec/issues/40806.md（嵌套过程捕获对象变量） | tests/conformance/accept/tb40806.pas | — | M4 | 进行中 |
+| REQ-0210 | GitLab #40854（M4 选样） | 问题 | AC 见 spec/issues/40854.md（-O2 匿名方法数学破坏） | tests/conformance/accept/tb40854.pas | — | M4 | 进行中 |
+| REQ-0211 | GitLab #40357（M4 选样） | 问题 | AC 见 spec/issues/40357.md（Self×开数组，双目标未复现） | tests/conformance/accept/tb40357.pas | — | M4 | 观察池 |
+| REQ-0212 | GitLab #41598（M4 选样） | 问题 | AC 见 spec/issues/41598.md（泛型×托管编译器崩溃，未复现） | tests/conformance/accept/tb41598.pas | — | M4 | 观察池 |
+| REQ-0213 | GitLab #41219（M4 选样） | 问题 | AC 见 spec/issues/41219.md（泛型前向声明误报未特化） | tests/conformance/accept/tb41219.pas | — | M4 | 进行中 |
 | REQ-0501 | 计划 §5.2 E2-1 | 同步 | 连续 2 个同步窗口完整执行；周报 results/sync-window-*.md | — | — | M2 | 已完成 |
 | REQ-0502 | 计划 §5.2 E2-2 | 回归 | 基线快照归档（自建语料 100% 执行＋官方 tbs/tbf 抽样 30+30 × x86_64/i386）；证据 results/baseline-tbs-tbf-*.md | — | — | M2 | 已完成 |
 | REQ-0503 | 计划 §5.2 E2-3 | 度量 | tools/metrics.py 首份快照含五指标字段；证据 results/metrics-2026-12-06.md | — | — | M2 | 已完成 |
