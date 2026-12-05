@@ -109,3 +109,7 @@ units
 bin/
 fpmake
 packages/fcl-db/tests/database.ini
+
+# --- SDD-Plus local workspace (M0) ---
+*.swp
+/.temp/

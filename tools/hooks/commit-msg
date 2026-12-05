@@ -1,0 +1,41 @@
+#!/bin/sh
+# SDD-Plus commit-msg gate (L2). Tracks per AGENTS.md section 2 rule 5.
+# ASCII only. Merge commits are exempt (git-merge also invokes this hook).
+msg="$1"
+[ -f "$msg" ] || exit 0
+
+head=$(sed -n '1p' "$msg")
+
+# allow merge commits
+case "$head" in
+  "Merge "*) exit 0 ;;
+esac
+
+fail() { echo "BLOCK(commit-msg): $1" >&2; exit 1; }
+
+echo "$head" | grep -Eq '^M[0-9]+(\.[0-9]+)? (feat|fix|perf|docs|chore|style|build|ci|test)\([^)]+\): .+' \
+  || fail "first line must be '<Mile> <type>(<scope>): <desc>', e.g. 'M0 docs(spec): ...'"
+
+type=$(echo "$head" | sed -E 's/^M[0-9]+(\.[0-9]+)? ([a-z]+)\(.*/\2/')
+
+n_taskid=$(grep -c '^Task-Id:' "$msg" 2>/dev/null || true)
+n_specref=$(grep -c '^Spec-Ref:' "$msg" 2>/dev/null || true)
+n_specid=$(grep -c '^Spec-Id:' "$msg" 2>/dev/null || true)
+n_nobc=$(grep -c '^No-Behavior-Change:' "$msg" 2>/dev/null || true)
+
+case "$type" in
+  feat|fix|perf)
+    [ "$n_taskid" -ge 1 ] || fail "code track requires 'Task-Id:' trailer"
+    [ "$n_specref" -ge 1 ] || fail "code track requires 'Spec-Ref:' trailer"
+    [ "$n_specid" -eq 0 ] || fail "code track must not carry 'Spec-Id:'"
+    ;;
+  docs)
+    [ "$n_specid" -ge 1 ] || fail "doc track requires 'Spec-Id:' trailer"
+    [ "$n_taskid" -eq 0 ] || fail "doc track must not carry 'Task-Id:'"
+    ;;
+  chore|style|build|ci|test)
+    [ "$n_nobc" -ge 1 ] || fail "exempt track requires 'No-Behavior-Change:' trailer"
+    [ "$n_taskid" -eq 0 ] || fail "exempt track must not carry 'Task-Id:'"
+    ;;
+esac
+exit 0
