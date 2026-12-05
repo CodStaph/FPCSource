@@ -73,20 +73,27 @@ def verdict_for(kind, rc):
     return 'OK' if rc != 0 else 'FAIL'
 
 
-def find_latest_baseline(target, exclude):
+def find_latest_baseline(target):
     if not RESULTS.exists():
         return None
     cands = sorted(RESULTS.glob('baseline-tbs-tbf-%s-*.md' % target))
-    cands = [p for p in cands if p.name != exclude]
     return cands[-1] if cands else None
 
 
 def parse_stored(path):
+    """Return {relative posix path -> verdict}.
+    Accepts the current format 'VERDICT tests/tbs/x.pp OK' and the
+    legacy 3-token format 'VERDICT tbs x.pp OK' (parent name only,
+    implicitly under tests/)."""
     stored = {}
     for line in path.read_text(encoding='utf-8', errors='replace').splitlines():
-        m = re.match(r'VERDICT (\S+) (\S+) (\S+)', line)
+        m = re.match(r'VERDICT (\S+) (OK|FAIL)$', line)
         if m:
-            stored[(m.group(1), m.group(2))] = m.group(3)
+            stored[m.group(1)] = m.group(2)
+            continue
+        m = re.match(r'VERDICT (\S+) (\S+) (OK|FAIL)$', line)
+        if m:
+            stored['tests/%s/%s' % (m.group(1), m.group(2))] = m.group(3)
     return stored
 
 
@@ -106,20 +113,27 @@ def main():
         print('ERROR: --ppc/--rtl not found')
         sys.exit(2)
     today = date.today().isoformat()
-    out_name = 'baseline-tbs-tbf-%s-%s.md' % (args.target, today)
-    out_path = RESULTS / out_name
-
     if args.check:
-        prev = find_latest_baseline(args.target, out_name)
+        # Check mode NEVER touches baseline snapshots (results/ is
+        # append-only): it writes an independent drift report instead,
+        # sequenced per day. "Previous" = latest snapshot, same day
+        # included (fix-vs-baseline comparison on one day is the norm).
+        seq = 1
+        for p in RESULTS.glob('baseline-check-%s-%s-*.md' % (args.target, today)):
+            seq += 1
+        out_name = 'baseline-check-%s-%s-%d.md' % (args.target, today, seq)
+        prev = find_latest_baseline(args.target)
         if prev is None:
-            print('ERROR: no previous baseline for target %s' % args.target)
+            print('ERROR: no baseline for target %s' % args.target)
             sys.exit(2)
         stored = parse_stored(prev)
-        files = [(Path(REPO / k[0] / k[1])) for k in stored.keys()]
+        files = [REPO / rel for rel in stored.keys()]
         print('CHECK against %s (%d files)' % (prev.name, len(files)))
     else:
+        out_name = 'baseline-tbs-tbf-%s-%s.md' % (args.target, today)
         files = sample_files(TBS, args.n) + sample_files(TBF, args.n)
         stored = {}
+    out_path = RESULTS / out_name
 
     records = []
     unexpected = 0
@@ -139,7 +153,7 @@ def main():
     drift = 0
     if args.check:
         for kind, src, rc, verdict, err in records:
-            key = (src.parent.name, src.name)
+            key = src.relative_to(REPO).as_posix()
             old = stored.get(key)
             if old and old != verdict:
                 drift += 1
@@ -183,7 +197,7 @@ def main():
     if args.check:
         out.append('BASELINE-DRIFT: %d' % drift)
     for kind, src, rc, verdict, err in records:
-        out.append('VERDICT %s %s %s' % (src.parent.name, src.name, verdict))
+        out.append('VERDICT %s %s' % (src.relative_to(REPO).as_posix(), verdict))
     out.append('```')
     out.append('')
     out.append('> AI生成')
@@ -195,6 +209,7 @@ def main():
           % (tbs_ok, tbs_total, tbf_ok, tbf_total, unexpected))
     if args.check:
         print('BASELINE-DRIFT: %d' % drift)
+        sys.exit(1 if drift else 0)
     sys.exit(1 if unexpected else 0)
 
 

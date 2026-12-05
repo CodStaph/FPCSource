@@ -65,8 +65,13 @@ def scan_windows():
 def latest_baseline_drift():
     if not RESULTS.exists():
         return None
-    cands = sorted(RESULTS.glob('baseline-tbs-tbf-*.md'))
-    for p in reversed(cands):
+    # drift markers live in baseline-check reports (and legacy snapshots);
+    # pick the most recently written file carrying a marker
+    cands = list(RESULTS.glob('baseline-check-*.md'))
+    cands += list(RESULTS.glob('baseline-tbs-tbf-*.md'))
+    if not cands:
+        return None
+    for p in sorted(cands, key=lambda q: q.stat().st_mtime, reverse=True):
         m = re.search(r'^BASELINE-DRIFT: (\d+)', p.read_text(
             encoding='utf-8', errors='replace'), re.M)
         if m:
