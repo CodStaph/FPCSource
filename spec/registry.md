@@ -16,6 +16,9 @@
 | REQ-0102 | 计划 §5.2 E1-2 | 基线 | ppc3.exe 与 ppcx64.exe cmp -i218 无差异；尾部(偏移218起) SHA-256 相等 | — | — | M1 | 已完成 |
 | REQ-0103 | 计划 §5.2 E1-3 | 基线 | results/fixedpoint-2026-12-05.md 含命令/输出/指纹 | — | — | M1 | 已完成 |
 | REQ-0104 | 计划 §5.2 E1-4 | 基线 | 冒烟语料编译运行输出与 oracle 逐字节一致 | tests/conformance/accept/floatstr.pas, tests/conformance/accept/hello.pas | — | M1 | 已完成 |
+| REQ-0501 | 计划 §5.2 E2-1 | 同步 | 连续 2 个同步窗口完整执行；周报 results/sync-window-*.md | — | — | M2 | 进行中 |
+| REQ-0502 | 计划 §5.2 E2-2 | 回归 | 基线快照归档（自建语料 100% 执行＋官方 tbs/tbf 抽样 30+30 × x86_64/i386） | — | — | M2 | 未开始 |
+| REQ-0503 | 计划 §5.2 E2-3 | 度量 | tools/metrics.py 首份快照含五指标字段；证据 results/metrics-*.md | — | — | M2 | 未开始 |
 | REQ-0601 | 计划 §1.4 | 排除 | LLVM 后端/asan 本地实测排除，仅跟踪 | — | — | — | 排除 |
 | REQ-0602 | 计划 §1.4 | 排除 | WebAssembly 目标排除 | — | — | — | 排除 |
 | REQ-0603 | 计划 §1.4 | 排除 | Z80/PS1 嵌入式目标排除 | — | — | — | 排除 |
