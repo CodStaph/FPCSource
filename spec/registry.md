@@ -17,7 +17,7 @@
 | REQ-0103 | 计划 §5.2 E1-3 | 基线 | results/fixedpoint-2026-12-05.md 含命令/输出/指纹 | — | — | M1 | 已完成 |
 | REQ-0104 | 计划 §5.2 E1-4 | 基线 | 冒烟语料编译运行输出与 oracle 逐字节一致 | tests/conformance/accept/floatstr.pas, tests/conformance/accept/hello.pas | — | M1 | 已完成 |
 | REQ-0201 | GitLab #42171（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42171.md（内联窄化转换比较） | tests/conformance/accept/tb42171.pas | — | M3 | 进行中 |
-| REQ-0202 | GitLab #42162（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42162.md（-O2 尾递归×匿名捕获死循环） | tests/conformance/accept/tb42162.pas | — | M3 | 进行中 |
+| REQ-0202 | GitLab #42162（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42162.md（-O2 尾递归×匿名捕获死循环）；本地修复已验证（results/m3-fix-42162-2026-12-06.md） | tests/conformance/accept/tb42162.pas | — | M3.5 | 已完成 |
 | REQ-0203 | GitLab #42173（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42173.md（-O3 Str 折叠不一致） | tests/conformance/accept/tb42173.pas | — | M3 | 进行中 |
 | REQ-0204 | GitLab #42172（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42172.md（负起点 case IE-200706091） | tests/conformance/accept/tb42172.pas | — | M3 | 进行中 |
 | REQ-0205 | GitLab #42170（计划 §4.3 首批） | 问题 | AC 见 spec/issues/42170.md（小集合 [x]+[x..y] 误拒） | tests/conformance/accept/tb42170.pas | — | M3 | 进行中 |
