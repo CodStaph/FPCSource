@@ -47,6 +47,10 @@
 | REQ-0501 | 计划 §5.2 E2-1 | 同步 | 连续 2 个同步窗口完整执行；周报 results/sync-window-*.md | — | — | M2 | 已完成 |
 | REQ-0502 | 计划 §5.2 E2-2 | 回归 | 基线快照归档（自建语料 100% 执行＋官方 tbs/tbf 抽样 30+30 × x86_64/i386）；证据 results/baseline-tbs-tbf-*.md | — | — | M2 | 已完成 |
 | REQ-0503 | 计划 §5.2 E2-3 | 度量 | tools/metrics.py 首份快照含五指标字段；证据 results/metrics-2026-12-06.md | — | — | M2 | 已完成 |
+| REQ-0504 | 计划 §5.2 E7-1 | 收官 | 回归口径三轮全绿；证据 results/m7-verification.md | — | — | M7 | 已完成 |
+| REQ-0505 | 计划 §5.2 E7-2 | 收官 | 固定点复验＋跨构建确定性；证据 results/m7-verification.md | — | — | M7 | 已完成 |
+| REQ-0506 | 计划 §5.2 E7-3 | 收官 | 残余风险清单＋季度度量快照；证据 results/m7-verification.md、results/metrics-2026-12-06-2.md | — | — | M7 | 已完成 |
+| REQ-0507 | 计划 §5.2 E7-4 | 收官 | G5-08 机器审计三查零 FAIL；证据 results/m7-audit-2026-12-06.md | — | — | M7 | 进行中 |
 | REQ-0601 | 计划 §1.4 | 排除 | LLVM 后端/asan 本地实测排除，仅跟踪 | — | — | — | 排除 |
 | REQ-0602 | 计划 §1.4 | 排除 | WebAssembly 目标排除 | — | — | — | 排除 |
 | REQ-0603 | 计划 §1.4 | 排除 | Z80/PS1 嵌入式目标排除 | — | — | — | 排除 |
