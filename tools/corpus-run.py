@@ -27,8 +27,14 @@ REGISTRY = REPO / 'spec' / 'registry.md'
 TMP_ROOT = REPO / '.temp' / 'corpus'
 
 ANN_RE = re.compile(
-    r'^\{%\s*REQ=([^%\s]+)\s+EXPECT=(pass|fail)\s+DIAG=([^%\s]+)\s+'
-    r'TARGET=([^%\s]+)\s+OPT=([^%]*)\s*(?:ISSUE=([^%\s]+))?\s*%\}'
+    r'^\{\s*'
+    r'%REQ=([^%\s]+)\s+'
+    r'%EXPECT=(pass|fail)\s+'
+    r'%DIAG=([^%\s]+)\s+'
+    r'%TARGET=([^%\s]+)\s+'
+    r'%OPT=([^%}]*?)\s*'
+    r'(?:%ISSUE=([^%\s]+)\s*)?'
+    r'\}\s*$'
 )
 
 SUPPORTED_TARGETS = {'x86_64-win64'}
@@ -106,7 +112,9 @@ def run_compiler(ppc, rtl, e):
     exe = outdir / (e['path'].stem + '.exe')
     if exe.exists():
         exe.unlink()
-    cmd = [str(ppc), '-n', '-B', '-Fu', str(rtl), '-FE', str(outdir), '-o', str(exe)]
+    # FPC wants file options attached: -Fu<path>, -FE<path>; -o is rejected
+    # when passed as a separate argument (verified 2026-12-05).
+    cmd = [str(ppc), '-n', '-B', '-Fu' + str(rtl), '-FE' + str(outdir)]
     if e['opt']:
         cmd += e['opt'].split()
     cmd.append(str(e['path']))
@@ -127,7 +135,7 @@ def check_entry(ppc, rtl, e):
         return True, 'rejected as expected (diag %s)' % e['diag']
     proc, exe, outdir = run_compiler(ppc, rtl, e)
     if proc.returncode != 0:
-        err = proc.stderr.decode('utf-8', errors='replace').strip()[:300]
+        err = (proc.stderr + proc.stdout).decode('utf-8', errors='replace').strip()[:300]
         return False, 'compile failed rc=%d: %s' % (proc.returncode, err)
     if not exe.exists():
         return False, 'exe not produced'
