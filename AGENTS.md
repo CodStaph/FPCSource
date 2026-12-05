@@ -6,7 +6,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | v1.0 |
+| 版本 | v1.1（v1.0→v1.1：命令表扩充同步/交叉/基线/度量五条，i386 就绪注记，旧同步命令废弃；评审留痕即本提交） |
 | 生效日期 | 2026-12-05 |
 | 修订权限 | 仓库所有者；修订必须走评审留痕（规范 §11.3）；同一错误犯两次须写回对应章节（规范 §2.6-3） |
 | 上位文档 | 《SDD-Plus开发规范.md》v1.5；《FPC-SDD开发进度计划.md》v1.0（冻结副本 `spec/plan-frozen.md`，指纹登记于 `spec/freeze-manifest.md`） |
@@ -55,12 +55,17 @@
 | 冻结指纹门 | L2 | `"D:\systool\ComfyUI\.venv\Scripts\python.exe" tools\freeze-hash.py --check` |
 | 语料静态差集 | L2 | `"D:\systool\ComfyUI\.venv\Scripts\python.exe" tools\corpus-run.py --check-only` |
 | 语料执行（全量） | L2/L3 | `"D:\systool\ComfyUI\.venv\Scripts\python.exe" tools\corpus-run.py --ppc compiler\ppcx64.exe --rtl rtl\units\x86_64-win64` |
+| i386 语料执行 | L2/L3 | `"D:\systool\ComfyUI\.venv\Scripts\python.exe" tools\corpus-run.py --ppc compiler\ppcross386.exe --rtl rtl\units\i386-win32` |
 | 登记表语料列同步 | L3 | `"D:\systool\ComfyUI\.venv\Scripts\python.exe" tools\corpus-run.py --sync-registry` |
 | hooks 一键挂载 | L2 | `tools\install-hooks.cmd` |
 | 三代自举＋固定点 | L3 | `build.cmd` |
-| 上游同步（M2 起每周） | L2 | `git pull origin main` 然后 `git merge main --no-ff` |
+| i386 交叉编译器构建 | L3 | `crossbuild.cmd` |
+| 同步窗口（每周一，M2 起） | L2 | `sync.cmd`（前置：工作树洁净） |
+| 官方语料抽样基线 | L3 | `"D:\systool\ComfyUI\.venv\Scripts\python.exe" tools\baseline-run.py --ppc compiler\ppcx64.exe --rtl rtl\units\x86_64-win64 --target x86_64-win64` |
+| 基线漂移比对 | L3 | 同上，末尾加 `--check`（i386 目标用 ppcross386＋i386-win32 RTL） |
+| 度量快照 | L3 | `"D:\systool\ComfyUI\.venv\Scripts\python.exe" tools\metrics.py --write --planned-windows 2` |
 
-> 注：i386 目标语料须 32 位编译器（M3 前补建）；oracle 文件以二进制语义入库（`.git/info/attributes` 已声明 `-text`，防止 autocrlf 改写字节）；本仓库 `core.autocrlf=true` 为系统级配置。
+> 注：i386 交叉维度已就绪（`compiler\ppcross386.exe`＋`rtl\units\i386-win32`；win64 宿主无 80 位 extended，构建依赖 `FPC_SOFT_FPUX80` 软仿真，见 crossbuild.cmd 注释）；oracle 文件以二进制语义入库（`.git/info/attributes` 已声明 `-text`，防止 autocrlf 改写字节）；本仓库 `core.autocrlf=true` 为系统级配置；旧“上游同步”命令已由 `sync.cmd` 一体化取代。
 
 ## 五、冲突优先级声明
 
