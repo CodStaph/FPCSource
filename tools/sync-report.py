@@ -157,7 +157,9 @@ def cmd_window(args):
 
     fp_ok = None
     fp_hits = parse_log(args.build_log, ['FIXEDPOINT OK', 'M1 BUILD OK'])
-    fp_fail = parse_log(args.build_log, ['ERROR'])
+    # 'ERROR:' with colon: FPC warnings like "range check error while ..."
+    # must not be mistaken for build failures.
+    fp_fail = parse_log(args.build_log, ['ERROR:'])
     if fp_hits and args.build_rc == 0:
         fp_ok = True
     elif args.build_rc not in (None, 0) or fp_fail:
