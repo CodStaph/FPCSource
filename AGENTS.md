@@ -6,7 +6,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | v1.1（v1.0→v1.1：命令表扩充同步/交叉/基线/度量五条，i386 就绪注记，旧同步命令废弃；评审留痕即本提交） |
+| 版本 | v1.2（v1.1→v1.2：命令表增补推送通道（pushurl 直连＋DNS 抽签重试；推送仍受红线 7 逐次确认约束）；首次推送留痕 results/d7-push-2026-12-10.md） |
 | 生效日期 | 2026-12-05 |
 | 修订权限 | 仓库所有者；修订必须走评审留痕（规范 §11.3）；同一错误犯两次须写回对应章节（规范 §2.6-3） |
 | 上位文档 | 《SDD-Plus开发规范.md》v1.5；《FPC-SDD开发进度计划.md》v1.0（冻结副本 `spec/plan-frozen.md`，指纹登记于 `spec/freeze-manifest.md`） |
@@ -64,6 +64,7 @@
 | 官方语料抽样基线 | L3 | `"D:\systool\ComfyUI\.venv\Scripts\python.exe" tools\baseline-run.py --ppc compiler\ppcx64.exe --rtl rtl\units\x86_64-win64 --target x86_64-win64` |
 | 基线漂移比对 | L3 | 同上，末尾加 `--check`（i386 目标用 ppcross386＋i386-win32 RTL） |
 | 度量快照 | L3 | `"D:\systool\ComfyUI\.venv\Scripts\python.exe" tools\metrics.py --write --planned-windows 2` |
+| 推送远端（备份） | L2 | `git push origin sdd/engagement`（origin pushurl 已指 GitHub 直连；**须所有者逐次确认**，红线 7；网络为 DNS 抽签型，失败重试即可，见 results/d7-push-2026-12-10.md） |
 
 > 注：i386 交叉维度已就绪（`compiler\ppcross386.exe`＋`rtl\units\i386-win32`；win64 宿主无 80 位 extended，构建依赖 `FPC_SOFT_FPUX80` 软仿真，见 crossbuild.cmd 注释）；oracle 文件以二进制语义入库（`.git/info/attributes` 已声明 `-text`，防止 autocrlf 改写字节）；本仓库 `core.autocrlf=true` 为系统级配置；旧“上游同步”命令已由 `sync.cmd` 一体化取代。
 
